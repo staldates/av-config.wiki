@@ -6,12 +6,58 @@ No sound on any channels of ME-1 units
 
 ## Cause
 
-There were two causes to the above issue. It's hard to know exactly how much each affected the other - in theory the system should have been able to carry on working on the secondary link only - maybe it has been for some time, I haven't been able to determine that.
+There were two causes to the above issue. It's hard to know exactly how much each affected the other - in
+theory the system should have been able to carry on working on the secondary link only - maybe it has been for
+some time, I haven't been able to determine that.
 
 ### Cause 1: Physical cable not connecting
 
-The primary DANTE network was connected from the Cisco Switch to the ME-U unit via link 21 which didn't seem to be working. No signal lights were visible at either end of the connection. Switching to link 23 fixed the issue. It's hard to know how long this has been the case as it's possible it happened months ago, but the secondary link kept on working.
+The primary Dante network was connected from the Cisco Switch to the ME-U unit via drop 21 which didn't seem
+to be working. No signal lights were visible at either end of the connection. Switching to drop 23 fixed the
+issue. It's hard to know how long this has been the case as it's possible it happened months ago, but the
+secondary link kept on working, or it's possible that without the primary link at start up, the secondary can
+never be initialised, and this was the actual cause of the issue.
 
 ### Cause 2: IP addresses allocated by unknown transient DHCP server
 
-The primary DANTE ports of the MY16-AUD cards in the M7CL had their IP addresses set to `192.168.2.*` range even though they were confirmed to be set to automatically assigned IP addresses, and normally work on the link-local (`169.254.*.*`) address range. Presumably, at some point, the network was connected to a DHCP server by mistake, either by connecting it to one of the permanent networks, or by connecting it to a laptop with something like internet connection sharing enabled.
+The primary Dante ports of the MY16-AUD cards in the M7CL had their IP addresses set to `192.168.2.*` range
+even though they were set to automatically assigned IP addresses, and normally work on the link-local
+(`169.254.*.*`) address range. Presumably, at some point, the network was connected to a DHCP server by
+mistake, either by connecting it to one of the permanent networks, or by connecting it to a laptop with
+something like internet connection sharing enabled which allocated those addresses.
+
+#### Less technical explanation
+
+**The internet** is a single huge computer network that covers the whole world using standards called the
+**Internet Protocol**. It's also possible to have a small Internet Protocol network that isn't part of the
+main internet (a **private network**), because it's not connected at all, or only via a **gateway**. This is
+how most e.g. home networks, office networks etc. are set up, with a gateway to the real internet in the Modem
+/ Router. There are at least 5 such networks in Church:
+
+* The church office network, which has a gateway to the global internet
+* The A/V network (known as Galactica) which has a gateway to the above, and can therefore reach the global
+  internet if needed. This is used by the touch screens and video switchers.
+* 2 Dante networks (primary and secondary) which are not connected to the internet in any way, they only
+  connect specific devices
+* The dSNAKE network that links the ME-1s to the ME-U, also not connected to the internet. It has a gateway to
+  the Dante network in the ME-U.
+
+Every computer on an Internet protocol network needs to have an IP address unique to it across the network. It
+looks like 4 numbers between 0 and 255, e.g. `216.58.213.14`. For the global internet, these addresses can be
+basically anything, but a few groups of addresses are reserved for private network use only so that gateways
+on a don't get confused as to which data should be on which network. Some examples are addresses like
+`10.*.*.*`, like `192.168.*.*` or like `169.254.*.*`.
+
+In the Dante network, the IP address can either be set up manually, where you have to choose an IP address
+for each device by yourself, or automatically, where the device will:
+
+* Ask the network if it has a DHCP server. If it does, this server will tell them an IP address to use. A
+  gateway device will often perform this function, e.g. a home router, or on the office network it's one of
+  the servers controlled by Angus.
+* Failing that, it will randomly pick 2 numbers (e.g. x and y) and try the address 169.254.x.y (checking that
+  no other devices have that particular address first). This is called link-local addressing, and is designed
+  to be especially easy to use on networks with no gateway to the internet.
+
+For some reason, the Sound desk side of the Dante network had got it's IP address from a DHCP server, and the
+ME-U side had got it's address from Link-local addressing. There should not be a DHCP server on the Dante
+network, and wasn't one when I was checking. So one must have been added by mistake at some point.
