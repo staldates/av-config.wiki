@@ -18,7 +18,17 @@ issue. It's hard to know how long this has been the case as it's possible it hap
 secondary link kept on working, or it's possible that without the primary link at start up, the secondary can
 never be initialised, and this was the actual cause of the issue.
 
+#### Fix applied
+
+* Use a different cable drop
+
+#### Prevention
+
+* Remember to regularly check that both primary and secondary networks are operating
+
 ### Cause 2: IP addresses allocated by unknown transient DHCP server
+
+(if the below makes no sense, see "more detailed explanation" below)
 
 The primary Dante ports of the MY16-AUD cards in the M7CL had their IP addresses set to `192.168.2.*` range
 even though they were set to automatically assigned IP addresses, and normally work on the link-local
@@ -26,7 +36,22 @@ even though they were set to automatically assigned IP addresses, and normally w
 mistake, either by connecting it to one of the permanent networks, or by connecting it to a laptop with
 something like internet connection sharing enabled which allocated those addresses.
 
-#### Less technical explanation
+#### Fix applied
+
+* Physically disconnect all the M7CL's Dante connections from the primary network and reconnect after allowing
+  a few seconds for the system to believe it might be on a new network and might need a new ip address, then
+  reconnect them
+
+#### Prevention
+
+* Make sure we never connect the Dante networks to a DHCP service, e.g. by bridging it with the office network
+  or possibly the dSNAKE network (if that uses DHCP).
+* Get a DHCP server set up on the Dante networks so that if another DHCP server appears temporarily, the devices
+  know that they already have DHCP, and won't go joining the wrong network.
+* Set up some sort of network device monitoring to make sure only expected devices are connected to expected
+  networks. This is much harder to do, unless it can be done using the Cisco switches we already have.
+
+#### More detailed explanation
 
 **The internet** is a single huge computer network that covers the whole world using standards called the
 **Internet Protocol**. It's also possible to have a small Internet Protocol network that isn't part of the
