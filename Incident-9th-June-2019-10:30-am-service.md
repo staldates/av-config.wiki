@@ -14,4 +14,4 @@ The primary network was connected from the Cisco Switch to the ME-U unit via lin
 
 ### Cause 2: IP addresses allocated by unknown transient DHCP server
 
-The primary ports of the MY16-AUD cards in the M7CL had their IP addresses set to 192.168.2.* range even though they were confirmed to be set to automatically assigned IP addresses, and normally work on the link-local (169.254.*.*) address range. Presumably, at some point, the network was connected to a DHCP server by mistake, either by connecting it to one of the permanent networks, or by connecting it to a laptop with something like internet connection sharing enabled.
+The primary ports of the MY16-AUD cards in the M7CL had their IP addresses set to `192.168.2.*` range even though they were confirmed to be set to automatically assigned IP addresses, and normally work on the link-local (`169.254.*.*`) address range. Presumably, at some point, the network was connected to a DHCP server by mistake, either by connecting it to one of the permanent networks, or by connecting it to a laptop with something like internet connection sharing enabled.
