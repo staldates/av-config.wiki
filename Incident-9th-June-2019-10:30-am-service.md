@@ -38,9 +38,9 @@ something like internet connection sharing enabled which allocated those address
 
 #### Fix applied
 
-* Physically disconnect all the M7CL's Dante connections from the primary network and reconnect after allowing
-  a few seconds for the system to believe it might be on a new network and might need a new ip address, then
-  reconnect them
+* Physically disconnect all the MY16-AUD connections from the primary network and reconnect after allowing
+  a few seconds for them to believe they might be on a new network and might need a new ip address, then
+  reconnect them. Power cycling the switch didn't work - they held on to their 192.168.2.* addresses.
 
 #### Prevention
 
