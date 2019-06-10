@@ -6,7 +6,7 @@ No sound on any channels of ME-1 units
 
 ## Cause
 
-There were two causes to the above issue. It's hard to know exactly how much each affected the other - in theory the system should have been able to carry on working on the secondary link only.
+There were two causes to the above issue. It's hard to know exactly how much each affected the other - in theory the system should have been able to carry on working on the secondary link only - maybe it has been for some time, I haven't been able to determine that.
 
 ### Cause 1: Physical cable not connecting
 
