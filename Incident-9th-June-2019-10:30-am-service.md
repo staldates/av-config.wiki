@@ -54,8 +54,8 @@ something like internet connection sharing enabled which allocated those address
 
 #### More detailed explanation
 
-**The internet** is a single huge computer network that covers the whole world using standards called the
-**Internet Protocol**. It's also possible to have a small Internet Protocol network that isn't part of the
+The **Internet Protocol** (IP) is a set of standards that governs how computers on the internet can talk to each
+other. It's also possible to have a small Internet Protocol network that isn't part of the
 main internet (a **private network**), because it's not connected at all, or only via a **gateway**. This is
 how most e.g. home networks, office networks etc. are set up, with a gateway to the real internet in the Modem
 / Router. There are at least 5 such networks in Church:
@@ -68,7 +68,7 @@ how most e.g. home networks, office networks etc. are set up, with a gateway to 
 * The dSNAKE network that links the ME-1s to the ME-U, also not connected to the internet. It has a gateway to
   the Dante network in the ME-U.
 
-Every computer on an Internet protocol network needs to have an IP address unique to it across the network. It
+Every computer on an IP network needs to have an **IP address** unique to it across the network. It
 looks like 4 numbers between 0 and 255, e.g. `216.58.213.14`. For the global internet, these addresses can be
 basically anything, but a few groups of addresses are reserved for private network use only so that gateways
 on a don't get confused as to which data should be on which network. Some examples are addresses like
