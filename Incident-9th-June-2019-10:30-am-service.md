@@ -10,7 +10,7 @@ There were two causes to the above issue. It's hard to know exactly how much eac
 
 ### Cause 1: Physical cable not connecting
 
-The primary DANTE network was connected from the Cisco Switch to the ME-U unit via link 21 which didn't seem to be working. No signal lights were visible at either end of the connection. Switching to link 23 fixed the issue.
+The primary DANTE network was connected from the Cisco Switch to the ME-U unit via link 21 which didn't seem to be working. No signal lights were visible at either end of the connection. Switching to link 23 fixed the issue. It's hard to know how long this has been the case as it's possible it happened months ago, but the secondary link kept on working.
 
 ### Cause 2: IP addresses allocated by unknown transient DHCP server
 
