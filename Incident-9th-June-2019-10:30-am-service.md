@@ -50,6 +50,7 @@ something like internet connection sharing enabled which allocated those address
   know that they already have DHCP, and won't go joining the wrong network.
 * Set up some sort of network device monitoring to make sure only expected devices are connected to expected
   networks. This is much harder to do, unless it can be done using the Cisco switches we already have.
+* Find any devices with DHCP servers issuing in the 192.168.2.* range and work out how they were connected.
 
 #### More detailed explanation
 
