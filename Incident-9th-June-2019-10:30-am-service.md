@@ -12,7 +12,8 @@ some time, I haven't been able to determine that.
 
 ### Cause 1: Physical cable not connecting
 
-The primary Dante network was connected from the Cisco Switch to the ME-U unit via drop 21 which didn't seem
+The primary Dante network was connected from the Cisco Switch to the ME-U
+unit via the cable in the floor (drop) numbered 21, which didn't seem
 to be working. No signal lights were visible at either end of the connection. Switching to drop 23 fixed the
 issue. It's hard to know how long this has been the case as it's possible it happened months ago, but the
 secondary link kept on working, or it's possible that without the primary link at start up, the secondary can
