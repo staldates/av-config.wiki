@@ -65,9 +65,11 @@ how most e.g. home networks, office networks etc. are set up, with a gateway to 
 * The A/V network (known as Galactica) which has a gateway to the above, and can therefore reach the global
   internet if needed. This is used by the touch screens and video switchers.
 * 2 Dante networks (primary and secondary) which are not connected to the internet in any way, they only
-  connect specific devices
-* The dSNAKE network that links the ME-1s to the ME-U, also not connected to the internet. It has a gateway to
-  the Dante network in the ME-U.
+  connect specific devices. This is used to send the audio signals from the Sound desk to the ME-U. If the
+  primary network fails, the secondary network can take over automatically.
+* The dSNAKE network that links the ME-1s to the ME-U, also not connected to the internet. It is connected to
+  the Dante networks in the ME-U, but this is not an IP connection - the audio signals are read from Dante
+  and encoded into the dSNAKE format.
 
 Every computer on an IP network needs to have an **IP address** unique to it across the network. It
 looks like 4 numbers between 0 and 255, e.g. `216.58.213.14`. For the global internet, these addresses can be
